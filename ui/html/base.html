@@ -1,0 +1,35 @@
+{{define "base"}}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agency.AI - Sample</title>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script> -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script> -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script> -->
+    <script>
+      (function () {
+        const saved = localStorage.getItem("theme");
+        const system = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+        if ((saved ?? system) === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/assets/css/main.css" />
+  </head>
+  <body
+    class="bg-white dark:bg-black text-gray-900 dark:text-white transition-colors duration-300"
+  >
+    <div class="app-preloader"></div>
+    <div class="dark:bg-black relative">
+      <div id="root">{{ template "main" .}}</div>
+    </div>
+    <script type="module" src="/assets/js/main.js"></script>
+  </body>
+</html>
+{{ end }}

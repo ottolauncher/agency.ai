@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "checkJs": true,
+    "strict": false,
+    "baseUrl": ".",
+    "paths": {
+      "/assets/js/*": ["./ui/assets/js/*"]
+    }
+  },
+  "include": ["ui/assets/js/**/*"],
+  "exclude": ["node_modules", "tmp"]
+}
